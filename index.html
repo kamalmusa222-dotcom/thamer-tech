@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مؤسسة ثامر بندر العنزي | للبرمجة الحاسوبية والحلول الرقمية</title>
+<meta name="description" content="مؤسسة ثامر بندر العنزي للبرمجة الحاسوبية: مواقع إلكترونية، متاجر، تطبيقات جوال، أنظمة سحابية وبرمجيات خاصة في المملكة العربية السعودية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600;700;800&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>/* apply saved theme early to avoid flash */try{const t=localStorage.getItem("tb-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root{
+  --indigo:#5b4bff; --violet:#8b5cf6; --cyan:#06b6d4; --pink:#ec4899;
+  --grad:linear-gradient(120deg,#5b4bff 0%,#8b5cf6 45%,#06b6d4 100%);
+  --bg:#fbfbfe; --bg-2:#f2f2fa; --card:#ffffff; --ink:#12122b; --muted:#646482; --line:#e6e6f2;
+  --shadow:0 24px 60px -28px rgba(54,40,160,.35);
+  --radius:24px;
+}
+[data-theme="dark"]{
+  --bg:#0b0b1a; --bg-2:#12122a; --card:#16163a; --ink:#ececff; --muted:#a2a2c4; --line:#26264d;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.8);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Noto Kufi Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;overflow-x:hidden;transition:background .4s,color .4s;font-size:.98rem}
+h1,h2,h3,h4{font-family:"Alexandria",sans-serif;line-height:1.35;font-weight:700}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.container{width:min(1200px,92%);margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.6rem;border-radius:14px;font-family:"Alexandria";font-weight:600;font-size:.98rem;cursor:pointer;border:0;transition:transform .25s,box-shadow .25s,background .25s}
+.btn svg{width:19px;height:19px}
+.btn-grad{background:var(--grad);background-size:200% 100%;color:#fff;box-shadow:0 14px 30px -12px rgba(91,75,255,.65)}
+.btn-grad:hover{transform:translateY(-3px);background-position:100% 0}
+.btn-soft{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn-soft:hover{border-color:var(--violet);transform:translateY(-2px)}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:50;transition:.3s}
+.nav-inner{margin-top:14px;display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 1rem 0 1.2rem;border-radius:20px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);box-shadow:0 10px 30px -20px rgba(54,40,160,.3)}
+.brand{display:flex;align-items:center;gap:.7rem}
+.logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-family:"Alexandria";font-weight:800;font-size:1.25rem;position:relative;overflow:hidden}
+.logo::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-100%);animation:shine 4s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}
+.brand strong{display:block;font-family:"Alexandria";font-size:.98rem;line-height:1.2}
+.brand small{color:var(--muted);font-size:.74rem}
+.nav-links{display:flex;list-style:none;gap:.15rem}
+.nav-links a{padding:.45rem .85rem;border-radius:10px;color:var(--muted);font-size:.92rem;font-weight:500;transition:.2s}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--bg-2)}
+.nav-actions{display:flex;gap:.5rem;align-items:center}
+.icon-btn{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.icon-btn:hover{border-color:var(--violet)}
+.icon-btn svg{width:20px;height:20px}
+.moon{display:none}
+[data-theme="dark"] .sun{display:none}
+[data-theme="dark"] .moon{display:block}
+.menu-btn{display:none}
+
+/* hero */
+.hero{position:relative;padding:5rem 0 4rem;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;animation:drift 14s ease-in-out infinite}
+.b1{width:420px;height:420px;background:#a5b4fc;top:-80px;right:-60px}
+.b2{width:360px;height:360px;background:#67e8f9;bottom:-60px;left:10%;animation-delay:-5s}
+.b3{width:280px;height:280px;background:#f0abfc;top:30%;left:40%;animation-delay:-9s;opacity:.35}
+[data-theme="dark"] .blob{opacity:.28}
+@keyframes drift{50%{transform:translate(30px,-25px) scale(1.08)}}
+.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:.55rem;padding:.35rem .5rem .35rem 1rem;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;box-shadow:0 6px 20px -12px rgba(54,40,160,.4)}
+.chip b{background:var(--grad);color:#fff;font-weight:600;padding:.05rem .65rem;border-radius:999px;font-size:.78rem}
+.hero h1{font-size:clamp(2.2rem,4.6vw,3.7rem);font-weight:800;letter-spacing:-.5px;margin-bottom:1.2rem}
+.hero p.lead{color:var(--muted);font-size:1.1rem;max-width:540px;margin-bottom:2rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap;margin-bottom:2.2rem}
+.mini-trust{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.88rem;color:var(--muted)}
+.mini-trust span{display:flex;align-items:center;gap:.4rem}
+.mini-trust svg{width:18px;height:18px;color:var(--violet)}
+
+/* dashboard mockup */
+.mock{position:relative;perspective:1200px}
+.window{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;transform:rotateY(-8deg) rotateX(4deg);transition:transform .6s}
+.mock:hover .window{transform:none}
+.win-bar{display:flex;align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--bg-2)}
+.win-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win-bar i:nth-child(2){background:#febc2e}.win-bar i:nth-child(3){background:#28c840}
+.win-bar .url{margin-inline-start:auto;margin-inline-end:auto;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 14px;font-size:.72rem;color:var(--muted);direction:ltr}
+.dash{display:grid;grid-template-columns:70px 1fr;min-height:330px}
+.dash-side{background:var(--bg-2);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0}
+.dash-side span{width:34px;height:34px;border-radius:10px;background:var(--line)}
+.dash-side span:first-child{background:var(--grad)}
+.dash-main{padding:18px;display:grid;gap:14px;grid-template-rows:auto 1fr}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi small{color:var(--muted);font-size:.7rem;display:block}
+.kpi b{font-family:"Alexandria";font-size:1.1rem}
+.kpi em{font-style:normal;color:#16a34a;font-size:.7rem;font-weight:600}
+.chart{border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;align-items:flex-end;gap:8px;height:100%;min-height:170px}
+.bar{flex:1;border-radius:8px 8px 3px 3px;background:var(--grad);opacity:.9;transform-origin:bottom;animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+.bar:nth-child(odd){opacity:.55}
+@keyframes grow{from{transform:scaleY(0)}}
+.toast{position:absolute;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.7rem 1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.7rem;font-size:.85rem;animation:bob 5s ease-in-out infinite}
+.toast .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.toast .ic svg{width:20px;height:20px}
+.toast strong{display:block;font-family:"Alexandria";font-size:.9rem}
+.toast small{color:var(--muted)}
+.t1{bottom:-22px;right:-16px}.t1 .ic{background:linear-gradient(135deg,#22c55e,#16a34a)}
+.t2{top:40px;left:-28px;animation-delay:-2.5s}.t2 .ic{background:linear-gradient(135deg,#f59e0b,#ec4899)}
+@keyframes bob{50%{transform:translateY(-10px)}}
+
+/* tech strip */
+.strip{padding:2.2rem 0;border-block:1px solid var(--line);overflow:hidden;background:var(--card)}
+.strip p{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:1rem}
+.track{display:flex;gap:3rem;width:max-content;animation:slide 32s linear infinite;direction:ltr}
+.track span{font-family:"Alexandria";font-weight:600;color:var(--muted);font-size:1.15rem;opacity:.75;white-space:nowrap}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* section base */
+section{padding:6rem 0}
+.head{text-align:center;max-width:680px;margin:0 auto 3.2rem}
+.kicker{display:inline-block;font-family:"Alexandria";font-weight:600;font-size:.85rem;padding:.25rem .9rem;border-radius:999px;background:color-mix(in srgb,var(--violet) 12%,transparent);color:var(--violet);margin-bottom:.8rem}
+.head h2{font-size:clamp(1.7rem,3.2vw,2.5rem);margin-bottom:.7rem}
+.head p{color:var(--muted);font-size:1.03rem}
+
+/* bento services */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(230px,auto);gap:1.2rem}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.8rem;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s}
+.tile:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--violet) 40%,var(--line))}
+.tile::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:var(--grad);filter:blur(60px);opacity:0;top:-120px;left:-80px;transition:opacity .5s}
+.tile:hover::before{opacity:.18}
+.t-a{grid-column:span 4}.t-b{grid-column:span 2}.t-c{grid-column:span 2}.t-d{grid-column:span 2}.t-e{grid-column:span 2}.t-f{grid-column:span 6}
+.tile-ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;color:#fff;margin-bottom:1.1rem;position:relative}
+.tile-ic svg{width:26px;height:26px}
+.g1{background:linear-gradient(135deg,#5b4bff,#8b5cf6)}.g2{background:linear-gradient(135deg,#06b6d4,#3b82f6)}.g3{background:linear-gradient(135deg,#ec4899,#f97316)}.g4{background:linear-gradient(135deg,#10b981,#06b6d4)}.g5{background:linear-gradient(135deg,#8b5cf6,#ec4899)}.g6{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.tile h3{font-size:1.2rem;margin-bottom:.4rem;position:relative}
+.tile p{color:var(--muted);font-size:.93rem;position:relative}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;position:relative}
+.tags span{font-size:.76rem;padding:.15rem .65rem;border-radius:999px;background:var(--bg-2);color:var(--muted);border:1px solid var(--line)}
+.tile-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:1rem;border-top:1px dashed var(--line);position:relative}
+.tile-foot .p small{display:block;color:var(--muted);font-size:.75rem;line-height:1.2}
+.tile-foot .p b{font-family:"Alexandria";font-size:1.35rem}
+.tile-foot .p span{font-size:.8rem;color:var(--violet);font-weight:600}
+.go{width:44px;height:44px;border-radius:13px;background:var(--bg-2);border:1px solid var(--line);display:grid;place-items:center;transition:.25s;color:var(--ink)}
+.go svg{width:20px;height:20px}
+.tile:hover .go{background:var(--grad);color:#fff;border-color:transparent}
+.t-a .preview{position:absolute;left:1.6rem;top:1.6rem;width:42%;max-width:300px;display:grid;gap:8px}
+.t-a .preview div{height:14px;border-radius:7px;background:var(--bg-2);border:1px solid var(--line)}
+.t-a .preview div:nth-child(1){height:90px;background:linear-gradient(135deg,color-mix(in srgb,var(--indigo) 20%,var(--bg-2)),color-mix(in srgb,var(--cyan) 20%,var(--bg-2)))}
+.t-a .preview div:nth-child(3){width:70%}
+.t-a .body{max-width:52%}
+.t-f{flex-direction:row;align-items:center;gap:2rem;background:linear-gradient(120deg,#1a1650,#0e2a47);color:#fff;border:0}
+.t-f p{color:#c3c6ea}
+.t-f .tags span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#dfe2ff}
+.t-f .tile-foot{border-color:rgba(255,255,255,.15);margin:0;padding:0;border:0;flex-direction:column;align-items:flex-end}
+.t-f .tile-foot .p small{color:#a9add8}
+.t-f .tile-foot .p span{color:#7ee8fa}
+.t-f .go{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:#fff}
+.t-f .grow-1{flex:1}
+.footnote{text-align:center;color:var(--muted);font-size:.86rem;margin-top:1.8rem}
+
+/* values */
+.values{background:var(--bg-2)}
+.values .container{display:grid;grid-template-columns:1fr 1.15fr;gap:4rem;align-items:center}
+.values h2{font-size:clamp(1.7rem,3vw,2.4rem);margin:.4rem 0 1rem}
+.values .lead{color:var(--muted);margin-bottom:1.8rem}
+.promise{display:grid;gap:.9rem}
+.promise div{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.2rem}
+.promise b{font-family:"Alexandria";font-size:1.5rem;min-width:84px}
+.promise span{color:var(--muted);font-size:.93rem}
+.v-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.v-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.5rem;transition:.3s}
+.v-card:nth-child(even){transform:translateY(28px)}
+.v-card:hover{box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--violet) 40%,var(--line))}
+.v-card .tile-ic{width:46px;height:46px;border-radius:13px;margin-bottom:.9rem}
+.v-card .tile-ic svg{width:22px;height:22px}
+.v-card h4{font-size:1.05rem;margin-bottom:.25rem}
+.v-card p{color:var(--muted);font-size:.9rem}
+
+/* steps */
+.timeline{position:relative;max-width:900px;margin:auto}
+.timeline::before{content:"";position:absolute;top:0;bottom:0;right:27px;width:2px;background:linear-gradient(var(--indigo),var(--cyan))}
+.tl{position:relative;display:flex;gap:1.5rem;padding-bottom:1.8rem}
+.tl:last-child{padding-bottom:0}
+.tl .dot{flex:none;width:56px;height:56px;border-radius:16px;background:var(--card);border:2px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;display:grid;place-items:center;font-family:"Alexandria";font-weight:800;font-size:1.2rem;z-index:1}
+.tl .box{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem;transition:.3s}
+.tl:hover .box{box-shadow:var(--shadow);transform:translateX(-6px)}
+.tl h4{font-size:1.08rem;margin-bottom:.2rem}
+.tl p{color:var(--muted);font-size:.93rem}
+.guard{max-width:900px;margin:2.2rem auto 0;display:flex;gap:1rem;align-items:center;padding:1.2rem 1.5rem;border-radius:18px;background:color-mix(in srgb,var(--violet) 9%,var(--card));border:1px solid color-mix(in srgb,var(--violet) 30%,var(--line))}
+.guard svg{width:32px;height:32px;color:var(--violet);flex:none}
+
+/* order */
+.order{background:var(--bg-2)}
+.order .container{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:start}
+.order h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:.4rem 0 .9rem}
+.order .lead{color:var(--muted);margin-bottom:1.6rem}
+.cl{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.95rem 1.1rem;margin-bottom:.8rem;transition:.25s}
+a.cl:hover{border-color:var(--violet);transform:translateX(-4px)}
+.cl .tile-ic{width:44px;height:44px;border-radius:12px;margin:0}
+.cl .tile-ic svg{width:21px;height:21px}
+.cl small{display:block;color:var(--muted);font-size:.78rem}
+.cl strong{display:block;font-family:"Alexandria";font-weight:600}
+.ltr{direction:ltr;unicode-bidi:plaintext}
+form.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:2.3rem;box-shadow:var(--shadow)}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.f{display:flex;flex-direction:column;gap:.35rem}
+.f.full{grid-column:1/-1}
+.f label{font-family:"Alexandria";font-weight:600;font-size:.88rem}
+.f input,.f select,.f textarea{font-family:inherit;font-size:.95rem;padding:.8rem 1rem;border:1.5px solid var(--line);border-radius:13px;background:var(--bg);color:var(--ink);transition:.2s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:0;border-color:var(--violet);box-shadow:0 0 0 4px color-mix(in srgb,var(--violet) 18%,transparent)}
+.f textarea{min-height:120px;resize:vertical}
+.chips-pick{display:flex;flex-wrap:wrap;gap:.5rem}
+.chips-pick label{cursor:pointer}
+.chips-pick input{display:none}
+.chips-pick span{display:inline-block;padding:.4rem .9rem;border-radius:999px;border:1.5px solid var(--line);font-size:.85rem;color:var(--muted);transition:.2s;font-family:"Noto Kufi Arabic";font-weight:500}
+.chips-pick input:checked + span{background:var(--grad);color:#fff;border-color:transparent}
+.agree{grid-column:1/-1;display:flex;gap:.6rem;align-items:flex-start;font-size:.87rem;color:var(--muted)}
+.agree input{margin-top:.45rem;width:17px;height:17px;accent-color:var(--violet)}
+.agree a{color:var(--violet);font-weight:600;cursor:pointer}
+form .btn{width:100%;justify-content:center;margin-top:.8rem;padding:1rem}
+.hint{text-align:center;color:var(--muted);font-size:.83rem;margin-top:.7rem}
+
+/* faq */
+.faq-wrap{max-width:820px;margin:auto;display:grid;gap:.8rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 1.4rem;transition:.3s}
+details[open]{box-shadow:var(--shadow)}
+summary{list-style:none;cursor:pointer;padding:1.15rem 0;font-family:"Alexandria";font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:30px;height:30px;border-radius:10px;background:var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238b5cf6' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(180deg)}
+details p{color:var(--muted);padding-bottom:1.2rem}
+
+/* legal */
+.legal .container{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.pn{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:2.1rem}
+.pn h3{font-size:1.3rem;margin-bottom:.35rem}
+.pn > p{color:var(--muted);font-size:.93rem;margin-bottom:1.3rem}
+.steps-c{list-style:none;counter-reset:c;display:grid;gap:.9rem}
+.steps-c li{counter-increment:c;display:flex;gap:.9rem;font-size:.93rem}
+.steps-c li::before{content:counter(c);flex:none;width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-family:"Alexandria";font-weight:700;font-size:.9rem}
+.steps-c a{color:var(--violet);font-weight:600}
+.dt{width:100%;border-collapse:collapse;font-size:.93rem}
+.dt tr{border-bottom:1px solid var(--line)}
+.dt tr:last-child{border:0}
+.dt th{text-align:right;color:var(--muted);font-weight:500;padding:.7rem 0;width:42%;vertical-align:top}
+.dt td{padding:.7rem 0;font-weight:600}
+.dt td .ltr{display:inline-block}
+.live{display:inline-flex;align-items:center;gap:.3rem;background:#dcfce7;color:#15803d;padding:0 .6rem;border-radius:999px;font-size:.76rem;margin-inline-start:.4rem}
+
+/* cta */
+.cta{padding:0 0 6rem}
+.cta-box{position:relative;overflow:hidden;border-radius:30px;padding:3.4rem;background:var(--grad);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:2rem}
+.cta-box::before,.cta-box::after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.cta-box::before{width:380px;height:380px;left:-120px;top:-180px}
+.cta-box::after{width:260px;height:260px;left:-60px;top:-120px}
+.cta-box h2{font-size:clamp(1.5rem,2.8vw,2.2rem);position:relative}
+.cta-box p{opacity:.9;position:relative}
+.cta-box .btn{background:#fff;color:#2b1fa8;position:relative;flex:none}
+.cta-box .btn:hover{transform:translateY(-3px)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:4rem 0 0;font-size:.92rem;color:var(--muted);background:var(--card)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.4rem;padding-bottom:2.6rem}
+footer h4{color:var(--ink);font-size:1rem;margin-bottom:1rem}
+footer ul{list-style:none;display:grid;gap:.5rem}
+footer ul a,footer ul button{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;text-align:right;transition:.2s}
+footer ul a:hover,footer ul button:hover{color:var(--violet)}
+footer .brand{margin-bottom:.9rem;color:var(--ink)}
+.fbottom{border-top:1px solid var(--line);padding:1.3rem 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;font-size:.84rem}
+
+/* floating */
+.wa{position:fixed;bottom:22px;left:22px;z-index:60;width:58px;height:58px;border-radius:18px;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.75);transition:transform .25s}
+.wa:hover{transform:translateY(-4px) rotate(-6deg)}
+.wa svg{width:30px;height:30px}
+.up{position:fixed;bottom:22px;right:22px;z-index:60;width:46px;height:46px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--violet);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}
+.up.show{opacity:1;pointer-events:auto}
+.up svg{width:20px;height:20px}
+
+/* modal */
+dialog{border:0;border-radius:24px;max-width:740px;width:92%;max-height:85vh;padding:0;background:var(--card);color:var(--ink);box-shadow:0 40px 100px -20px rgba(0,0,0,.5);margin:auto}
+dialog::backdrop{background:rgba(11,11,26,.6);backdrop-filter:blur(5px)}
+.mh{position:sticky;top:0;padding:1.2rem 1.7rem;display:flex;justify-content:space-between;align-items:center;background:var(--grad);color:#fff}
+.mh h3{font-size:1.15rem}
+.mh button{background:rgba(255,255,255,.18);border:0;color:#fff;width:36px;height:36px;border-radius:11px;font-size:1.3rem;cursor:pointer}
+.mb{padding:1.7rem;font-size:.94rem;color:var(--muted)}
+.mb h4{color:var(--ink);margin:1.1rem 0 .3rem}
+.mb ul{padding-right:1.2rem}
+.mb .u{font-size:.82rem}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.v-card.reveal.in:nth-child(even){transform:translateY(28px)}
+
+@media (max-width:1080px){
+  .nav-links{gap:0}.nav-links a{padding:.45rem .6rem;font-size:.88rem}
+}
+@media (max-width:1024px){
+  .hero .container,.values .container,.order .container,.legal .container{grid-template-columns:1fr}
+  .mock{max-width:560px;margin:2rem auto 0;width:100%}
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .t-a,.t-f{grid-column:span 2}.t-b,.t-c,.t-d,.t-e{grid-column:span 1}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  .nav-links{position:fixed;top:92px;right:4%;left:4%;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.8rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(-10px);transition:.3s}
+  .nav-links.open{opacity:1;pointer-events:auto;transform:none}
+  .nav-links a{display:block;padding:.7rem 1rem}
+  .menu-btn{display:grid}
+  .nav-actions .btn{display:none}
+}
+@media (max-width:640px){
+  section{padding:4.5rem 0}
+  .hero{padding-top:3rem}
+  .bento{grid-template-columns:1fr}
+  .t-a,.t-b,.t-c,.t-d,.t-e,.t-f{grid-column:span 1}
+  .t-a .preview{display:none}.t-a .body{max-width:none}
+  .t-f{flex-direction:column;align-items:stretch}.t-f .tile-foot{flex-direction:row;align-items:center}
+  .v-grid,.fg,.fgrid{grid-template-columns:1fr}
+  .v-card:nth-child(even),.v-card.reveal.in:nth-child(even){transform:none}
+  .cta-box{flex-direction:column;text-align:center;padding:2.4rem 1.5rem}
+  form.card,.pn{padding:1.5rem}
+  .t2{left:0}.t1{right:0}
+  .window{transform:none}
+  .brand small{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#home" class="brand" aria-label="الرئيسية">
+      <div class="logo">ث</div>
+      <div><strong>مؤسسة ثامر بندر العنزي</strong><small>للبرمجة الحاسوبية والحلول الرقمية</small></div>
+    </a>
+    <ul class="nav-links" id="links">
+      <li><a href="#home" class="active">الرئيسية</a></li>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#values">لماذا نحن</a></li>
+      <li><a href="#steps">آلية العمل</a></li>
+      <li><a href="#faq">الأسئلة</a></li>
+      <li><a href="#legal">الدعم والشكاوى</a></li>
+      <li><a href="#order">تواصل</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تبديل الوضع الليلي">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+      </button>
+      <a href="#order" class="btn btn-grad">ابدأ مشروعك</a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="chip"><b>جديد</b> باقات المتاجر الإلكترونية متاحة الآن</div>
+      <h1>تقنية ذكية<br>تُطلق <span class="grad-text">أعمالك للمستقبل</span></h1>
+      <p class="lead">نصمّم ونطوّر مواقع ومتاجر وتطبيقات وأنظمة سحابية بتجربة استخدام استثنائية وأداء عالٍ، لتنمو أعمالك بثقة في السوق الرقمي السعودي.</p>
+      <div class="hero-actions">
+        <a href="#order" class="btn btn-grad">احصل على استشارة مجانية
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        <a href="#services" class="btn btn-soft">استكشف الخدمات</a>
+      </div>
+      <div class="mini-trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg> منشأة مسجّلة رسمياً</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg> عرض سعر قبل الدفع</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg> الكود ملكك</span>
+      </div>
+    </div>
+
+    <div class="mock reveal" aria-hidden="true">
+      <div class="window">
+        <div class="win-bar"><i></i><i></i><i></i><span class="url">your-business.sa/dashboard</span></div>
+        <div class="dash">
+          <div class="dash-side"><span></span><span></span><span></span><span></span><span></span></div>
+          <div class="dash-main">
+            <div class="kpis">
+              <div class="kpi"><small>المبيعات</small><b>48,250</b> <em>▲ 18%</em></div>
+              <div class="kpi"><small>الطلبات</small><b>1,284</b> <em>▲ 9%</em></div>
+              <div class="kpi"><small>الزوار</small><b>32.4K</b> <em>▲ 24%</em></div>
+            </div>
+            <div class="chart">
+              <div class="bar" style="height:35%;animation-delay:.1s"></div><div class="bar" style="height:55%;animation-delay:.2s"></div><div class="bar" style="height:42%;animation-delay:.3s"></div><div class="bar" style="height:68%;animation-delay:.4s"></div><div class="bar" style="height:58%;animation-delay:.5s"></div><div class="bar" style="height:80%;animation-delay:.6s"></div><div class="bar" style="height:72%;animation-delay:.7s"></div><div class="bar" style="height:95%;animation-delay:.8s"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="toast t2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg></div><div><strong>طلب جديد!</strong><small>تم الدفع عبر مدى</small></div></div>
+      <div class="toast t1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12l5 5L20 7"/></svg></div><div><strong>تم النشر بنجاح</strong><small>موقعك الآن على الإنترنت</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true">
+  <p>نعمل بأحدث التقنيات العالمية</p>
+  <div class="track" id="track"><span>React</span><span>Next.js</span><span>Vue</span><span>Flutter</span><span>Swift</span><span>Kotlin</span><span>Laravel</span><span>Node.js</span><span>Odoo</span><span>Python</span><span>PostgreSQL</span><span>AWS</span><span>Firebase</span><span>Figma</span></div>
+</div>
+
+<!-- SERVICES (bento) -->
+<section id="services">
+  <div class="container">
+    <div class="head reveal">
+      <span class="kicker">خدماتنا</span>
+      <h2>كل ما تحتاجه لحضور رقمي <span class="grad-text">قوي ومتكامل</span></h2>
+      <p>من الفكرة إلى الإطلاق والدعم المستمر، فريق واحد يهتم بكل التفاصيل.</p>
+    </div>
+
+    <div class="bento">
+      <article class="tile t-a reveal">
+        <div class="preview" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+        <div class="body">
+          <div class="tile-ic g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 01-8 0"/></svg></div>
+          <h3>المتاجر الإلكترونية</h3>
+          <p>متجر احترافي جاهز للبيع من اليوم الأول، مع بوابات الدفع المحلية والشحن وكل الصفحات النظامية المطلوبة.</p>
+          <div class="tags"><span>مدى و Apple Pay</span><span>ربط شركات الشحن</span><span>لوحة تحكم عربية</span><span>تقارير مبيعات</span></div>
+        </div>
+        <div class="tile-foot">
+          <div class="p"><small>يبدأ من</small><b>4,200</b> <span>ر.س</span></div>
+          <a href="#order" class="go" data-service="متجر إلكتروني" aria-label="اطلب المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="tile t-b reveal">
+        <div class="tile-ic g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>المواقع التعريفية</h3>
+        <p>موقع أنيق وسريع يعرّف بمنشأتك، مع لوحة تحكم و SSL.</p>
+        <div class="tile-foot">
+          <div class="p"><small>يبدأ من</small><b>2,200</b> <span>ر.س</span></div>
+          <a href="#order" class="go" data-service="موقع تعريفي" aria-label="اطلب الموقع"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="tile t-c reveal">
+        <div class="tile-ic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>تطبيقات الجوال</h3>
+        <p>تطبيقات iOS و Android بتجربة سلسة، مع النشر في المتاجر.</p>
+        <div class="tile-foot">
+          <div class="p"><small>السعر</small><b style="font-size:1.05rem">حسب المواصفات</b></div>
+          <a href="#order" class="go" data-service="تطبيق جوال" aria-label="اطلب التطبيق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="tile t-d reveal">
+        <div class="tile-ic g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 01-.6-9.96A6 6 0 0118 9a4 4 0 01-1 7.9"/><path d="M12 12v9M9 15l3-3 3 3"/></svg></div>
+        <h3>نظام المبيعات والمخزون</h3>
+        <p>نظام سحابي للفواتير والمخزون والتقارير، متعدد الفروع.</p>
+        <div class="tile-foot">
+          <div class="p"><small>اشتراك سنوي</small><b>1,450</b> <span>ر.س</span></div>
+          <a href="#order" class="go" data-service="نظام المبيعات والمخزون السحابي" aria-label="اطلب النظام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="tile t-e reveal">
+        <div class="tile-ic g5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>برمجيات خاصة و API</h3>
+        <p>أنظمة مفصّلة على احتياجك وتكامل مع أي نظام آخر.</p>
+        <div class="tile-foot">
+          <div class="p"><small>السعر</small><b style="font-size:1.05rem">حسب المشروع</b></div>
+          <a href="#order" class="go" data-service="برمجيات خاصة وتكامل API" aria-label="اطلب البرمجيات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="tile t-f reveal">
+        <div class="tile-ic g6" style="flex:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <div class="grow-1">
+          <h3>باقة الصيانة والدعم السنوية</h3>
+          <p>نتولى عنك المتابعة الفنية طوال العام لتتفرغ لأعمالك.</p>
+          <div class="tags" style="margin-bottom:0"><span>نسخ احتياطي أسبوعي</span><span>مراقبة الأداء</span><span>إصلاح الأعطال</span><span>تحديثات أمنية</span></div>
+        </div>
+        <div class="tile-foot">
+          <div class="p"><small>اشتراك سنوي</small><b>1,800</b> <span>ر.س</span></div>
+          <a href="#order" class="go" data-service="باقة الصيانة والدعم السنوية" aria-label="اطلب الباقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <p class="footnote reveal">الأسعار أسعار بداية بالريال السعودي، والسعر النهائي يُحدَّد في عرض سعر مكتوب حسب المواصفات.</p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values" id="values">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">لماذا ثامر؟</span>
+      <h2>شفافية كاملة، <span class="grad-text">ونتائج ملموسة</span></h2>
+      <p class="lead">نؤمن أن المشروع الناجح يبدأ بتواصل واضح والتزام حقيقي؛ لذلك نضع كل شيء مكتوباً من البداية.</p>
+      <div class="promise">
+        <div><b class="grad-text">0 ر.س</b><span>لا دفع قبل موافقتك على عرض السعر المكتوب</span></div>
+        <div><b class="grad-text">24 ساعة</b><span>حد أقصى للرد على طلبك في أيام العمل</span></div>
+        <div><b class="grad-text">100٪</b><span>ملكية الكود المصدري لك بعد السداد</span></div>
+      </div>
+    </div>
+    <div class="v-grid">
+      <div class="v-card reveal"><div class="tile-ic g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h4>أمان متقدّم</h4><p>تشفير وحماية للبيانات وفق أفضل الممارسات.</p></div>
+      <div class="v-card reveal"><div class="tile-ic g2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><h4>أداء فائق</h4><p>سرعة تحميل عالية وتهيئة لمحركات البحث.</p></div>
+      <div class="v-card reveal"><div class="tile-ic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><h4>تجربة مستخدم ممتعة</h4><p>واجهات عربية أنيقة وسهلة الاستخدام.</p></div>
+      <div class="v-card reveal"><div class="tile-ic g4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><h4>تواصل مباشر</h4><p>تحديثات دورية وتواصل مع المنفّذ مباشرة.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="container">
+    <div class="head reveal">
+      <span class="kicker">آلية الطلب والتعاقد والدفع</span>
+      <h2>رحلة واضحة من <span class="grad-text">الفكرة إلى الإطلاق</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal"><div class="dot">1</div><div class="box"><h4>أرسل طلبك</h4><p>عبر النموذج أو الواتساب أو البريد الإلكتروني، وصف لنا فكرتك باختصار.</p></div></div>
+      <div class="tl reveal"><div class="dot">2</div><div class="box"><h4>جلسة دراسة المتطلبات</h4><p>نتواصل معك خلال يوم عمل لفهم أهدافك واحتياجاتك بدقة — مجاناً.</p></div></div>
+      <div class="tl reveal"><div class="dot">3</div><div class="box"><h4>عرض سعر مكتوب</h4><p>بالسعر النهائي، والمواصفات التفصيلية، ومدة التنفيذ، وشروط الدفع.</p></div></div>
+      <div class="tl reveal"><div class="dot">4</div><div class="box"><h4>الموافقة والدفع</h4><p>بعد موافقتك يتم الدفع وإصدار فاتورة رسمية، ثم نبدأ العمل فوراً.</p></div></div>
+      <div class="tl reveal"><div class="dot">5</div><div class="box"><h4>التسليم والإطلاق</h4><p>نسلّم خلال المدة المتفق عليها، مع فترة مراجعة وتدريب على الاستخدام.</p></div></div>
+    </div>
+    <div class="guard reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p><strong>التزامنا:</strong> لا نطلب أي دفعة قبل موافقتك الصريحة على عرض السعر المكتوب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="container">
+    <div class="reveal">
+      <span class="kicker">لنبدأ</span>
+      <h2>حدّثنا عن مشروعك القادم</h2>
+      <p class="lead">املأ النموذج وسيصلنا طلبك مباشرة عبر واتساب، ونرد عليك خلال يوم عمل.</p>
+      <a class="cl" data-wa href="#"><div class="tile-ic g4"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></div><div><small>واتساب / جوال</small><strong class="ltr" data-phone-text></strong></div></a>
+      <a class="cl" data-mail href="#"><div class="tile-ic g1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><small>البريد الإلكتروني</small><strong class="ltr" data-email-text></strong></div></a>
+      <div class="cl"><div class="tile-ic g3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><small>العنوان</small><strong data-address-text></strong></div></div>
+      <div class="cl"><div class="tile-ic g6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><small>أوقات الدعم</small><strong>الأحد – الخميس، 9 ص – 5 م</strong></div></div>
+    </div>
+
+    <form class="card reveal" id="orderForm" novalidate>
+      <div class="fg">
+        <div class="f"><label for="oName">الاسم / المنشأة *</label><input id="oName" placeholder="مثال: نورة الحربي"></div>
+        <div class="f"><label for="oPhone">رقم الجوال *</label><input id="oPhone" type="tel" placeholder="05XXXXXXXX" dir="ltr" style="text-align:right"></div>
+        <div class="f full"><label for="oEmail">البريد الإلكتروني</label><input id="oEmail" type="email" placeholder="name@example.com" dir="ltr" style="text-align:right"></div>
+        <div class="f full">
+          <label>الخدمة المطلوبة *</label>
+          <div class="chips-pick" id="svcPick">
+            <label><input type="radio" name="svc" value="متجر إلكتروني"><span>متجر إلكتروني</span></label>
+            <label><input type="radio" name="svc" value="موقع تعريفي"><span>موقع تعريفي</span></label>
+            <label><input type="radio" name="svc" value="تطبيق جوال"><span>تطبيق جوال</span></label>
+            <label><input type="radio" name="svc" value="نظام المبيعات والمخزون السحابي"><span>نظام مبيعات ومخزون</span></label>
+            <label><input type="radio" name="svc" value="برمجيات خاصة وتكامل API"><span>برمجيات خاصة</span></label>
+            <label><input type="radio" name="svc" value="باقة الصيانة والدعم السنوية"><span>صيانة ودعم</span></label>
+            <label><input type="radio" name="svc" value="استشارة تقنية"><span>استشارة</span></label>
+          </div>
+        </div>
+        <div class="f full">
+          <label for="oBudget">الميزانية التقريبية</label>
+          <select id="oBudget"><option value="">اختر (اختياري)</option><option>أقل من 3,000 ر.س</option><option>3,000 – 7,000 ر.س</option><option>7,000 – 15,000 ر.س</option><option>أكثر من 15,000 ر.س</option></select>
+        </div>
+        <div class="f full"><label for="oDesc">وصف المشروع *</label><textarea id="oDesc" placeholder="اكتب فكرتك، والمزايا المطلوبة، والموعد المتوقع..."></textarea></div>
+        <label class="agree"><input type="checkbox" id="oAgree"><span>أوافق على <a data-open="terms">الشروط والأحكام</a> و<a data-open="privacy">سياسة الخصوصية</a> و<a data-open="refund">سياسة الإلغاء والاسترجاع</a>.</span></label>
+      </div>
+      <button class="btn btn-grad" type="submit">إرسال عبر واتساب
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      <p class="hint" id="oHint">سيتم فتح واتساب برسالة جاهزة بتفاصيل طلبك.</p>
+    </form>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="head reveal"><span class="kicker">الأسئلة الشائعة</span><h2>عندك سؤال؟ <span class="grad-text">عندنا الجواب</span></h2></div>
+    <div class="faq-wrap">
+      <details class="reveal" open><summary>كم تستغرق مدة تنفيذ المشروع؟</summary><p>الموقع التعريفي من 7 إلى 14 يوم عمل، والمتجر الإلكتروني من 14 إلى 30 يوم عمل تقريباً، وتُحدَّد المدة الدقيقة في عرض السعر.</p></details>
+      <details class="reveal"><summary>هل أدفع شيئاً قبل عرض السعر؟</summary><p>لا. دراسة المتطلبات وعرض السعر مجانيان تماماً، ولا يُطلب أي دفع إلا بعد موافقتك على العرض المكتوب.</p></details>
+      <details class="reveal"><summary>هل تُضاف ضريبة القيمة المضافة؟</summary><p>المنشأة غير مسجّلة حالياً في ضريبة القيمة المضافة، فلا تُضاف ضريبة على الأسعار.</p></details>
+      <details class="reveal"><summary>هل أمتلك الكود المصدري؟</summary><p>نعم، تنتقل ملكية الكود المصدري لمشاريع البرمجيات الخاصة إليك بالكامل بعد السداد الكامل.</p></details>
+      <details class="reveal"><summary>ما طرق الدفع المتاحة؟</summary><p>التحويل البنكي وروابط الدفع الإلكتروني (مدى، فيزا، ماستركارد، Apple Pay)، مع فاتورة رسمية لكل دفعة.</p></details>
+      <details class="reveal"><summary>هل يوجد دعم بعد التسليم؟</summary><p>نعم، يشمل كل مشروع فترة مراجعة بعد التسليم، ويمكنك الاشتراك في باقة الصيانة السنوية للمتابعة المستمرة.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- LEGAL -->
+<section class="legal" id="legal" style="padding-top:0">
+  <div class="container">
+    <div class="pn reveal">
+      <h3>الشكاوى وحماية المستهلك</h3>
+      <p>نستقبل ملاحظاتك بجدية ونعالجها بسرعة وشفافية.</p>
+      <ol class="steps-c">
+        <li><span>أرسل شكواك عبر البريد <a data-mail data-email-text href="#"></a> أو الواتساب مع رقم الطلب وتفاصيل المشكلة.</span></li>
+        <li><span>نرد عليك خلال <strong>3 أيام عمل</strong> كحد أقصى.</span></li>
+        <li><span>يحق لك التصعيد إلى وزارة التجارة عبر <a href="https://mc.gov.sa" target="_blank" rel="noopener">«بلاغ تجاري»</a>.</span></li>
+        <li><span>نحمي بياناتك وفق <a data-open="privacy" href="#">سياسة الخصوصية</a>.</span></li>
+      </ol>
+    </div>
+    <div class="pn reveal" id="contact">
+      <h3>البيانات الرسمية</h3>
+      <p>بيانات المنشأة وفق متطلبات نظام التجارة الإلكترونية.</p>
+      <table class="dt">
+        <tr><th>اسم المنشأة</th><td>مؤسسة ثامر بندر العنزي</td></tr>
+        <tr><th>نوع الكيان</th><td>مؤسسة فردية – سجل رئيسي</td></tr>
+        <tr><th>الرقم الوطني الموحد</th><td><span class="ltr">7049950814</span><span class="live">● نشط</span></td></tr>
+        <tr><th>تاريخ القيد</th><td>1446/11/07هـ – 2025/05/05م</td></tr>
+        <tr><th>النشاط</th><td>البرمجة الحاسوبية والخدمات الرقمية عبر الإنترنت</td></tr>
+        <tr><th>العنوان الوطني</th><td data-address-text></td></tr>
+        <tr><th>ضريبة القيمة المضافة</th><td>غير مسجّلة – لا تُضاف ضريبة</td></tr>
+        <tr><th>الجوال / واتساب</th><td><span class="ltr" data-phone-text></span></td></tr>
+        <tr><th>البريد الإلكتروني</th><td><span class="ltr" data-email-text></span></td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div><h2>فكرتك تستحق أن ترى النور</h2><p>استشارتك الأولى مجانية — تواصل معنا الآن.</p></div>
+      <a data-wa href="#" class="btn">تحدّث معنا على واتساب
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="fgrid">
+      <div>
+        <a href="#home" class="brand"><div class="logo">ث</div><div><strong>مؤسسة ثامر بندر العنزي</strong><small>للبرمجة الحاسوبية والحلول الرقمية</small></div></a>
+        <p>حلول برمجية وتقنية حديثة للأفراد والمنشآت في المملكة العربية السعودية.</p>
+      </div>
+      <div><h4>روابط</h4><ul><li><a href="#services">الخدمات</a></li><li><a href="#steps">آلية العمل</a></li><li><a href="#order">طلب خدمة</a></li><li><a href="#faq">الأسئلة الشائعة</a></li></ul></div>
+      <div><h4>السياسات</h4><ul><li><button data-open="terms">الشروط والأحكام</button></li><li><button data-open="privacy">سياسة الخصوصية</button></li><li><button data-open="refund">الإلغاء والاسترجاع</button></li><li><button data-open="payment">التعاقد والدفع</button></li></ul></div>
+      <div><h4>تواصل</h4><ul><li><a data-wa href="#"><span class="ltr" data-phone-text></span></a></li><li><a data-mail href="#" data-email-text></a></li><li data-address-text></li></ul></div>
+    </div>
+    <div class="fbottom"><span>جميع الحقوق محفوظة © <span id="year">2026</span> مؤسسة ثامر بندر العنزي</span><span>الرقم الوطني الموحد: 7049950814</span></div>
+  </div>
+</footer>
+
+<a data-wa href="#" class="wa" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.2 1.4z"/></svg></a>
+<button class="up" id="up" aria-label="للأعلى"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+
+<dialog id="terms"><div class="mh"><h3>الشروط والأحكام</h3><button data-close aria-label="إغلاق">×</button></div><div class="mb">
+  <p class="u">آخر تحديث: ديسمبر 2026</p>
+  <p>باستخدامك الموقع أو طلبك أي خدمة، فإنك توافق على الشروط التالية الصادرة عن مؤسسة ثامر بندر العنزي (الرقم الوطني الموحد 7049950814).</p>
+  <h4>1. نطاق الخدمات</h4><p>تُنفَّذ الخدمات وفق المواصفات الواردة في عرض السعر المكتوب المعتمد، وأي إضافات خارجه تُسعَّر مستقلة.</p>
+  <h4>2. التزامات العميل</h4><ul><li>تقديم معلومات صحيحة ومحتوى نظامي لا ينتهك حقوق الغير.</li><li>تزويدنا بالمواد اللازمة في المواعيد المتفق عليها.</li><li>سداد المستحقات وفق الشروط المتفق عليها.</li></ul>
+  <h4>3. الملكية الفكرية</h4><p>تنتقل ملكية التصاميم والكود الخاص بالمشروع للعميل بعد السداد الكامل، باستثناء المكتبات مفتوحة المصدر والمرخّصة من أطراف ثالثة.</p>
+  <h4>4. حدود المسؤولية</h4><p>لا نتحمل مسؤولية سوء الاستخدام أو أعطال خدمات الأطراف الثالثة كالاستضافة وبوابات الدفع والشحن.</p>
+  <h4>5. النظام الحاكم</h4><p>تخضع هذه الشروط لأنظمة المملكة العربية السعودية، ومنها نظام التجارة الإلكترونية ونظام حماية البيانات الشخصية.</p>
+</div></dialog>
+<dialog id="privacy"><div class="mh"><h3>سياسة الخصوصية وحماية البيانات</h3><button data-close aria-label="إغلاق">×</button></div><div class="mb">
+  <p class="u">آخر تحديث: ديسمبر 2026</p>
+  <h4>ما نجمعه</h4><p>الاسم والجوال والبريد وتفاصيل المشروع التي تقدّمها طوعاً.</p>
+  <h4>كيف نستخدمها</h4><ul><li>التواصل معك وتنفيذ الخدمة.</li><li>إصدار الفواتير والوفاء بالمتطلبات النظامية.</li><li>التسويق فقط بعد موافقتك الصريحة.</li></ul>
+  <h4>الحماية والاحتفاظ</h4><p>نحتفظ بالبيانات طوال مدة التعاقد والمدة النظامية، ولا نبيعها أو نشاركها إلا بما يقتضيه تنفيذ الخدمة أو النظام.</p>
+  <h4>حقوقك</h4><p>يحق لك طلب الاطلاع على بياناتك أو تصحيحها أو حذفها عبر البريد الإلكتروني.</p>
+</div></dialog>
+<dialog id="refund"><div class="mh"><h3>سياسة الإلغاء والاسترجاع</h3><button data-close aria-label="إغلاق">×</button></div><div class="mb">
+  <p class="u">آخر تحديث: ديسمبر 2026</p>
+  <h4>الاشتراكات والخدمات الجاهزة</h4><p>استرداد كامل خلال 7 أيام من الدفع إذا لم تُفعَّل الخدمة.</p>
+  <h4>مشاريع التطوير الخاصة</h4><p>استرداد كامل قبل بدء العمل، وبعد البدء يُحتسب المنجز وفق مراحل المشروع ويُعاد المتبقي.</p>
+  <h4>آلية الاسترداد</h4><p>خلال 14 يوماً من اعتماد الطلب، وبنفس وسيلة الدفع الأصلية.</p>
+</div></dialog>
+<dialog id="payment"><div class="mh"><h3>سياسة التعاقد والدفع</h3><button data-close aria-label="إغلاق">×</button></div><div class="mb">
+  <p class="u">آخر تحديث: ديسمبر 2026</p>
+  <ul>
+    <li>نرسل عرض سعر مكتوباً بالسعر النهائي والمواصفات والمدة وشروط الدفع.</li>
+    <li>لا يُطلب أي دفع قبل موافقة العميل الصريحة على العرض.</li>
+    <li>يمكن تقسيم الدفع على مراحل للمشاريع الكبيرة.</li>
+    <li>فاتورة رسمية لكل دفعة، والأسعار بالريال السعودي.</li>
+    <li>المنشأة غير مسجّلة في ضريبة القيمة المضافة.</li>
+  </ul>
+</div></dialog>
+
+<script>
+/* ===================================================================
+   بيانات التواصل — عدّلها هنا فقط وستتحدث في جميع أنحاء الصفحة
+   =================================================================== */
+const CONFIG = {
+  phone:   "966564509969",            // رقم الواتساب بالصيغة الدولية بدون +
+  phoneDisplay: "+966 56 450 9969",   // طريقة عرض الرقم
+  email:   "kamalmusa222@gmail.com",   // البريد الإلكتروني
+  address: "HADC5534 – حائل، حي الزبارة" // العنوان الوطني
+};
+
+const waLink = m => `https://wa.me/${CONFIG.phone}${m ? "?text=" + encodeURIComponent(m) : ""}`;
+document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink("السلام عليكم، أرغب في الاستفسار عن خدماتكم البرمجية."); a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll("[data-mail]").forEach(a => a.href = "mailto:" + CONFIG.email);
+document.querySelectorAll("[data-phone-text]").forEach(e => e.textContent = CONFIG.phoneDisplay);
+document.querySelectorAll("[data-email-text]").forEach(e => e.textContent = CONFIG.email);
+document.querySelectorAll("[data-address-text]").forEach(e => e.textContent = CONFIG.address);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* theme */
+const root = document.documentElement;
+document.getElementById("themeBtn").onclick = () => {
+  root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("tb-theme", root.dataset.theme); } catch (e) {}
+};
+
+/* nav */
+const links = document.getElementById("links"), up = document.getElementById("up");
+document.getElementById("menuBtn").onclick = () => links.classList.toggle("open");
+links.querySelectorAll("a").forEach(a => a.onclick = () => links.classList.remove("open"));
+const secs = [...document.querySelectorAll("section[id]")];
+addEventListener("scroll", () => {
+  const y = scrollY; up.classList.toggle("show", y > 600);
+  let cur = "home"; secs.forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
+  links.querySelectorAll("a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + cur));
+}, { passive: true });
+up.onclick = () => scrollTo({ top: 0 });
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .12 });
+document.querySelectorAll(".reveal").forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + "ms"; io.observe(el); });
+
+/* marquee */
+const tr = document.getElementById("track"); tr.innerHTML += tr.innerHTML;
+
+/* preselect service */
+document.querySelectorAll("[data-service]").forEach(b => b.addEventListener("click", () => {
+  const r = document.querySelector(`#svcPick input[value="${b.dataset.service}"]`); if (r) r.checked = true;
+}));
+
+/* modals */
+document.querySelectorAll("[data-open]").forEach(el => el.addEventListener("click", e => { e.preventDefault(); document.getElementById(el.dataset.open).showModal(); }));
+document.querySelectorAll("dialog").forEach(d => { d.querySelector("[data-close]").onclick = () => d.close(); d.addEventListener("click", e => { if (e.target === d) d.close(); }); });
+
+/* form -> WhatsApp */
+document.getElementById("orderForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim(), hint = document.getElementById("oHint");
+  const svc = (document.querySelector("#svcPick input:checked") || {}).value;
+  const phone = v("oPhone").replace(/\s/g, "");
+  const err = t => { hint.textContent = t; hint.style.color = "#dc2626"; };
+  if (!v("oName") || !svc || !v("oDesc")) return err("فضلاً أكمل الحقول المطلوبة واختر الخدمة.");
+  if (!/^(05|9665|\+9665)\d{8}$/.test(phone)) return err("فضلاً أدخل رقم جوال سعودي صحيح.");
+  if (!document.getElementById("oAgree").checked) return err("فضلاً وافق على الشروط والسياسات للمتابعة.");
+  const msg = `السلام عليكم، أرغب في طلب خدمة:\n\n• الاسم: ${v("oName")}\n• الجوال: ${phone}\n• البريد: ${v("oEmail") || "—"}\n• الخدمة: ${svc}\n• الميزانية: ${v("oBudget") || "—"}\n• الوصف: ${v("oDesc")}`;
+  window.open(waLink(msg), "_blank");
+  hint.textContent = "تم تجهيز طلبك ✓ أكمل الإرسال من واتساب."; hint.style.color = "#16a34a";
+  e.target.reset();
+});
+</script>
+</body>
+</html>
